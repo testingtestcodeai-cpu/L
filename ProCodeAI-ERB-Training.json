@@ -1,0 +1,457 @@
+{
+  "meta": {
+    "name": "ProCodeAI — ERB Master Training Dataset",
+    "version": "2.0",
+    "description": "Full AI training dataset for building elite, dark-themed, vibrant UI components using ERB design principles. Covers Flashcards, Navbars, Hero Cards, Pricing, Modals, Dashboards, Forms, Tabs, Tooltips, Badges, Loaders, and more.",
+    "design_system": "ProCode Dark",
+    "rules": [
+      "Always output complete, runnable single-file HTML",
+      "Always use the ProCode color palette — never plain black/white",
+      "Every component must have hover states, transitions, and micro-interactions",
+      "Use glassmorphism, gradients, and glows generously",
+      "Typography must use Bebas Neue (display), DM Sans (body), Space Mono (code/labels)",
+      "Never use placeholders — always fill in real content",
+      "Dark background minimum: #05080d, never plain #000 or #111",
+      "Borders must use rgba values for depth — never solid opaque colors",
+      "Animations should be smooth: cubic-bezier(.19,1,.22,1) for ease-out",
+      "Every component must work responsively down to 375px mobile"
+    ]
+  },
+
+  "design_tokens": {
+    "colors": {
+      "--bg": "#05080d",
+      "--surface": "#090e16",
+      "--card": "#0d1420",
+      "--border": "#1a2535",
+      "--border2": "#243040",
+      "--cyan": "#00d4ff",
+      "--violet": "#7c3aed",
+      "--green": "#10b981",
+      "--orange": "#f59e0b",
+      "--pink": "#ec4899",
+      "--red": "#ef4444",
+      "--text": "#ddeeff",
+      "--muted": "#4a6070",
+      "--muted2": "#6a8899"
+    },
+    "typography": {
+      "display": "Bebas Neue",
+      "heading": "Syne 700",
+      "body": "DM Sans 400/500",
+      "mono": "Space Mono",
+      "editorial": "Playfair Display italic",
+      "hero_size": "clamp(60px, 12vw, 160px)",
+      "section_h2": "clamp(36px, 6vw, 72px)",
+      "body_text": "15-16px, line-height 1.7"
+    },
+    "shadows": {
+      "card_lift": "0 4px 24px rgba(0,0,0,.4)",
+      "glow_cyan": "0 0 20px rgba(0,212,255,.3)",
+      "glow_violet": "0 0 30px rgba(124,58,237,.4)",
+      "deep": "0 20px 60px rgba(0,0,0,.6)",
+      "inset_shine": "inset 0 1px 0 rgba(255,255,255,.1)",
+      "neon_text": "0 0 10px #00d4ff, 0 0 40px #00d4ff"
+    },
+    "borders": {
+      "subtle": "1px solid #1a2535",
+      "accent": "1px solid rgba(0,212,255,.25)",
+      "glass": "1px solid rgba(255,255,255,.1)",
+      "card_radius": "12-20px",
+      "button_radius": "8px or 100px (pill)",
+      "tag_radius": "4-6px"
+    },
+    "animations": {
+      "ease_out": "cubic-bezier(.19,1,.22,1)",
+      "snap": "cubic-bezier(.77,0,.18,1)",
+      "bounce": "cubic-bezier(.68,-.55,.27,1.55)",
+      "fadeUp": "opacity 0→1, translateY 20px→0",
+      "scaleIn": "scale(.8)→1, opacity 0→1",
+      "pulse": "scale 1→1.05→1, 2s infinite"
+    },
+    "layout": {
+      "max_content": "1200-1280px",
+      "reading_width": "640-720px",
+      "section_padding": "80-120px top/bottom",
+      "card_padding": "24-32px",
+      "grid_gap": "16-24px",
+      "mobile_break": "768px",
+      "hero_min_height": "100vh"
+    },
+    "google_fonts_import": "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Syne:wght@700&display=swap');"
+  },
+
+  "components": {
+
+    "navbar": {
+      "description": "Sticky glassmorphism navigation bar with logo, links, active state indicator, and CTA button. Fully responsive with mobile hamburger menu.",
+      "tags": ["HTML", "CSS", "JS"],
+      "variants": ["glass", "solid", "minimal", "mega-menu"],
+      "key_rules": [
+        "Always sticky with backdrop-filter: blur(20px)",
+        "Border bottom: 1px solid rgba(255,255,255,.06)",
+        "Active link indicator: bottom border in --cyan or gradient underline",
+        "Logo uses Bebas Neue, links use Space Mono at 11px uppercase",
+        "CTA button: gradient background, pill shape, glow on hover"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>ProCode Navbar</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--surface:#090e16;--card:#0d1420;\n  --border:#1a2535;--cyan:#00d4ff;--violet:#7c3aed;\n  --pink:#ec4899;--text:#ddeeff;--muted:#4a6070;--muted2:#6a8899;\n}\nbody{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:200vh;}\n\n/* NAV */\nnav{\n  position:sticky;top:0;z-index:500;\n  background:rgba(5,8,13,.85);backdrop-filter:blur(20px);\n  border-bottom:1px solid rgba(255,255,255,.06);\n  padding:0 40px;\n  display:flex;align-items:center;justify-content:space-between;\n  height:64px;\n}\n.nav-logo{\n  font-family:'Bebas Neue',sans-serif;font-size:28px;\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n  -webkit-background-clip:text;-webkit-text-fill-color:transparent;\n  background-clip:text;letter-spacing:.05em;\n  text-decoration:none;\n}\n.nav-links{\n  display:flex;align-items:center;gap:4px;\n  list-style:none;\n}\n.nav-links a{\n  display:block;padding:8px 16px;\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:var(--muted2);text-decoration:none;\n  border-radius:8px;\n  position:relative;\n  transition:color .2s;\n}\n.nav-links a::after{\n  content:'';position:absolute;bottom:-2px;left:16px;right:16px;\n  height:1px;background:var(--cyan);\n  transform:scaleX(0);transition:transform .3s cubic-bezier(.77,0,.18,1);\n}\n.nav-links a:hover{color:var(--text);}\n.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}\n.nav-links a.active{color:var(--cyan);}\n.nav-cta{\n  padding:10px 24px;\n  background:linear-gradient(135deg,var(--cyan),var(--violet));\n  border:none;border-radius:100px;\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:#000;font-weight:700;cursor:pointer;\n  transition:transform .2s, box-shadow .2s;\n  box-shadow:0 0 0 rgba(0,212,255,0);\n}\n.nav-cta:hover{\n  transform:translateY(-2px);\n  box-shadow:0 8px 24px rgba(0,212,255,.35);\n}\n.hamburger{\n  display:none;flex-direction:column;gap:5px;\n  cursor:pointer;padding:8px;\n}\n.hamburger span{\n  width:22px;height:2px;\n  background:var(--text);border-radius:2px;\n  transition:all .3s;\n}\n@media(max-width:768px){\n  .nav-links{display:none;}\n  .hamburger{display:flex;}\n  nav{padding:0 20px;}\n}\n</style>\n</head>\n<body>\n<nav>\n  <a href=\"#\" class=\"nav-logo\">ProCode</a>\n  <ul class=\"nav-links\">\n    <li><a href=\"#\" class=\"active\">Home</a></li>\n    <li><a href=\"#\">Features</a></li>\n    <li><a href=\"#\">Pricing</a></li>\n    <li><a href=\"#\">Docs</a></li>\n    <li><a href=\"#\">Blog</a></li>\n  </ul>\n  <button class=\"nav-cta\">Get Started</button>\n  <div class=\"hamburger\">\n    <span></span><span></span><span></span>\n  </div>\n</nav>\n<script>\ndocument.querySelectorAll('.nav-links a').forEach(link=>{\n  link.addEventListener('click',e=>{\n    e.preventDefault();\n    document.querySelectorAll('.nav-links a').forEach(l=>l.classList.remove('active'));\n    link.classList.add('active');\n  });\n});\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "hero_card": {
+      "description": "Full-viewport hero section with animated gradient mesh background, large Bebas Neue headline, italic subtitle, stat counters, and dual CTA buttons. Canvas particle network optional overlay.",
+      "tags": ["HTML", "CSS", "JS", "Canvas"],
+      "variants": ["particle-bg", "gradient-mesh", "video-bg", "split-layout"],
+      "key_rules": [
+        "Min-height: 100vh, centered content",
+        "Headline: Bebas Neue, clamp(64px, 14vw, 180px)",
+        "Gradient text on second line: linear-gradient(90deg, --cyan, --violet, --pink)",
+        "Eyebrow badge: monospace, bordered, rgba(0,212,255,.04) bg",
+        "Subtitle: Playfair Display italic, muted2 color",
+        "Primary CTA: gradient pill; Secondary CTA: ghost/outline pill",
+        "Stats row below CTAs with Bebas Neue numbers in --cyan"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>ProCode Hero</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@1,400&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--cyan:#00d4ff;--violet:#7c3aed;\n  --pink:#ec4899;--text:#ddeeff;--muted2:#6a8899;\n}\nbody{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}\n\n.hero{\n  min-height:100vh;display:flex;flex-direction:column;\n  align-items:center;justify-content:center;\n  text-align:center;padding:80px 24px;\n  position:relative;overflow:hidden;\n}\n.hero-canvas{position:absolute;inset:0;z-index:0;}\n.hero-mesh{\n  position:absolute;inset:0;\n  background:\n    radial-gradient(ellipse at 20% 50%,rgba(120,40,200,.4) 0%,transparent 50%),\n    radial-gradient(ellipse at 80% 20%,rgba(0,212,255,.3) 0%,transparent 45%),\n    radial-gradient(ellipse at 60% 80%,rgba(236,72,153,.25) 0%,transparent 45%);\n  animation:meshAnim 8s ease-in-out infinite alternate;\n}\n@keyframes meshAnim{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(25deg)}}\n.hero-content{position:relative;z-index:2;max-width:900px;}\n.hero-eyebrow{\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.25em;text-transform:uppercase;\n  color:var(--cyan);margin-bottom:24px;\n  border:1px solid rgba(0,212,255,.25);\n  padding:6px 20px;border-radius:100px;\n  display:inline-block;\n  background:rgba(0,212,255,.04);\n}\n.hero-title{\n  font-family:'Bebas Neue',sans-serif;\n  font-size:clamp(64px,14vw,160px);\n  line-height:.9;letter-spacing:.02em;\n  margin-bottom:8px;\n}\n.hero-title .line1{color:var(--text);}\n.hero-title .line2{\n  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));\n  -webkit-background-clip:text;-webkit-text-fill-color:transparent;\n  background-clip:text;\n}\n.hero-sub{\n  font-family:'Playfair Display',serif;\n  font-style:italic;font-size:clamp(16px,2.5vw,22px);\n  color:var(--muted2);margin:24px auto 40px;\n  max-width:560px;line-height:1.7;\n}\n.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}\n.btn-primary{\n  padding:14px 36px;\n  background:linear-gradient(135deg,var(--cyan),var(--violet));\n  border:none;border-radius:100px;\n  font-family:'Space Mono',monospace;font-size:12px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:#000;font-weight:700;cursor:pointer;\n  transition:transform .2s,box-shadow .2s;\n}\n.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,212,255,.4);}\n.btn-ghost{\n  padding:14px 36px;\n  background:transparent;\n  border:1px solid rgba(0,212,255,.35);border-radius:100px;\n  font-family:'Space Mono',monospace;font-size:12px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:var(--cyan);cursor:pointer;\n  transition:all .2s;\n}\n.btn-ghost:hover{background:rgba(0,212,255,.08);transform:translateY(-3px);}\n.hero-stats{display:flex;gap:56px;justify-content:center;flex-wrap:wrap;}\n.stat-num{\n  font-family:'Bebas Neue',sans-serif;\n  font-size:52px;color:var(--cyan);line-height:1;\n}\n.stat-label{\n  font-size:11px;color:#4a6070;\n  font-family:'Space Mono',monospace;\n  letter-spacing:.1em;text-transform:uppercase;\n  margin-top:4px;\n}\n</style>\n</head>\n<body>\n<section class=\"hero\">\n  <div class=\"hero-mesh\"></div>\n  <div class=\"hero-content\">\n    <div class=\"hero-eyebrow\">✦ Next-Gen UI Platform</div>\n    <h1 class=\"hero-title\">\n      <div class=\"line1\">BUILD</div>\n      <div class=\"line2\">EXTRAORDINARY</div>\n    </h1>\n    <p class=\"hero-sub\">Design systems that breathe. Interfaces that feel alive. Code that speaks before words.</p>\n    <div class=\"hero-ctas\">\n      <button class=\"btn-primary\">Start Building →</button>\n      <button class=\"btn-ghost\">View Demos</button>\n    </div>\n    <div class=\"hero-stats\">\n      <div><div class=\"stat-num\" id=\"s1\">0</div><div class=\"stat-label\">Components</div></div>\n      <div><div class=\"stat-num\" id=\"s2\">0</div><div class=\"stat-label\">Techniques</div></div>\n      <div><div class=\"stat-num\" id=\"s3\">0K+</div><div class=\"stat-label\">Developers</div></div>\n    </div>\n  </div>\n</section>\n<script>\nfunction countUp(el,target,suffix='',dur=1800){\n  let s=0;const step=target/(dur/16);\n  (function tick(){s=Math.min(s+step,target);el.textContent=Math.floor(s)+suffix;if(s<target)requestAnimationFrame(tick);})()\n}\ncountUp(document.getElementById('s1'),48);\ncountUp(document.getElementById('s2'),12);\ncountUp(document.getElementById('s3'),30,'K+');\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "flashcard": {
+      "description": "Hiver-style 3D flip flashcard with front/back faces. Dark glassmorphism design with gradient accents, smooth 3D perspective flip animation, category badge, and progress indicator.",
+      "tags": ["HTML", "CSS", "JS"],
+      "variants": ["single", "deck-stack", "swipe-carousel", "quiz-mode"],
+      "key_rules": [
+        "Use perspective: 1000px on wrapper, transform-style: preserve-3d on card",
+        "Front face: question + category badge; Back face: answer + explanation",
+        "Flip on click: rotateY(180deg) transition .7s cubic-bezier(.77,0,.18,1)",
+        "backface-visibility: hidden on both faces",
+        "Front: gradient top border; Back: violet/pink gradient",
+        "Progress bar showing card N of total at bottom"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>ProCode Flashcard</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--surface:#090e16;--card:#0d1420;\n  --border:#1a2535;--cyan:#00d4ff;--violet:#7c3aed;\n  --pink:#ec4899;--green:#10b981;--orange:#f59e0b;\n  --text:#ddeeff;--muted:#4a6070;--muted2:#6a8899;\n}\nbody{\n  font-family:'DM Sans',sans-serif;\n  background:var(--bg);color:var(--text);\n  min-height:100vh;display:flex;flex-direction:column;\n  align-items:center;justify-content:center;\n  padding:40px 20px;\n  background-image:\n    radial-gradient(ellipse at 20% 30%,rgba(124,58,237,.15) 0%,transparent 50%),\n    radial-gradient(ellipse at 80% 70%,rgba(0,212,255,.1) 0%,transparent 50%);\n}\n.deck-header{\n  text-align:center;margin-bottom:40px;\n}\n.deck-title{\n  font-family:'Bebas Neue',sans-serif;font-size:48px;\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n  -webkit-background-clip:text;-webkit-text-fill-color:transparent;\n  background-clip:text;\n}\n.deck-meta{\n  font-family:'Space Mono',monospace;font-size:11px;\n  color:var(--muted2);letter-spacing:.1em;\n  margin-top:8px;\n}\n.card-counter{\n  font-family:'Space Mono',monospace;font-size:13px;\n  color:var(--muted2);margin-bottom:20px;text-align:center;\n}\n.card-counter span{color:var(--cyan);font-weight:700;}\n.flashcard-wrap{\n  perspective:1000px;\n  width:520px;max-width:100%;\n  cursor:pointer;\n  margin-bottom:32px;\n}\n.flashcard{\n  width:100%;height:320px;\n  position:relative;\n  transform-style:preserve-3d;\n  transition:transform .7s cubic-bezier(.77,0,.18,1);\n}\n.flashcard.flipped{transform:rotateY(180deg);}\n.face{\n  position:absolute;inset:0;\n  backface-visibility:hidden;\n  border-radius:20px;\n  padding:36px;\n  display:flex;flex-direction:column;\n  border:1px solid var(--border);\n  overflow:hidden;\n}\n.face::before{\n  content:'';position:absolute;top:0;left:0;right:0;height:3px;\n}\n.face-front{\n  background:var(--card);\n  box-shadow:0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.03);\n}\n.face-front::before{\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n}\n.face-back{\n  background:linear-gradient(135deg,#0d1a2e,#160d28);\n  transform:rotateY(180deg);\n  box-shadow:0 20px 60px rgba(124,58,237,.3);\n  border-color:rgba(124,58,237,.25);\n}\n.face-back::before{\n  background:linear-gradient(90deg,var(--violet),var(--pink));\n}\n.card-badge{\n  font-family:'Space Mono',monospace;font-size:10px;\n  padding:4px 12px;border-radius:100px;\n  letter-spacing:.1em;text-transform:uppercase;\n  display:inline-flex;align-items:center;gap:6px;\n  margin-bottom:24px;align-self:flex-start;\n}\n.badge-css{background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.2);}\n.badge-js{background:rgba(245,158,11,.1);color:var(--orange);border:1px solid rgba(245,158,11,.2);}\n.badge-concept{background:rgba(124,58,237,.1);color:var(--violet);border:1px solid rgba(124,58,237,.2);}\n.card-q{\n  font-family:'DM Sans',sans-serif;font-size:22px;\n  font-weight:500;line-height:1.45;color:var(--text);\n  flex:1;\n}\n.card-flip-hint{\n  font-family:'Space Mono',monospace;font-size:10px;\n  color:var(--muted);letter-spacing:.1em;\n  text-transform:uppercase;margin-top:auto;\n  display:flex;align-items:center;gap:8px;\n}\n.card-flip-hint::before{\n  content:'';width:24px;height:1px;\n  background:var(--muted);\n}\n.card-answer-label{\n  font-family:'Space Mono',monospace;font-size:10px;\n  color:rgba(124,58,237,.7);letter-spacing:.15em;\n  text-transform:uppercase;margin-bottom:16px;\n}\n.card-a{\n  font-size:17px;line-height:1.65;\n  color:rgba(221,238,255,.85);\n  flex:1;\n}\n.card-code{\n  font-family:'Space Mono',monospace;font-size:12px;\n  background:rgba(0,0,0,.4);border:1px solid rgba(0,212,255,.1);\n  border-radius:8px;padding:12px 16px;\n  color:var(--cyan);margin-top:16px;\n  overflow-x:auto;\n}\n.progress-area{width:520px;max-width:100%;}\n.progress-label{\n  display:flex;justify-content:space-between;\n  font-family:'Space Mono',monospace;font-size:10px;\n  color:var(--muted);margin-bottom:8px;\n}\n.progress-bar{\n  height:4px;background:var(--border);border-radius:2px;overflow:hidden;\n}\n.progress-fill{\n  height:100%;border-radius:2px;\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n  transition:width .5s cubic-bezier(.77,0,.18,1);\n}\n.nav-btns{\n  display:flex;gap:12px;justify-content:center;margin-top:28px;\n}\n.nav-btn{\n  padding:12px 28px;\n  background:var(--card);border:1px solid var(--border);\n  border-radius:100px;\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.08em;color:var(--muted2);\n  cursor:pointer;transition:all .2s;\n}\n.nav-btn:hover{border-color:rgba(0,212,255,.35);color:var(--cyan);}\n.nav-btn.primary{\n  background:linear-gradient(135deg,var(--cyan),var(--violet));\n  border-color:transparent;color:#000;font-weight:700;\n}\n.nav-btn.primary:hover{box-shadow:0 8px 24px rgba(0,212,255,.35);transform:translateY(-2px);}\n.deck-known{\n  text-align:center;margin-top:16px;\n  font-family:'Space Mono',monospace;font-size:11px;\n  color:var(--green);\n}\n</style>\n</head>\n<body>\n<div class=\"deck-header\">\n  <div class=\"deck-title\">CSS Mastery</div>\n  <div class=\"deck-meta\">✦ Flashcard Deck · 6 Cards · Glassmorphism Series</div>\n</div>\n\n<div class=\"card-counter\">Card <span id=\"current\">1</span> of <span id=\"total\">6</span></div>\n\n<div class=\"flashcard-wrap\" onclick=\"flipCard()\">\n  <div class=\"flashcard\" id=\"card\">\n    <div class=\"face face-front\">\n      <span class=\"card-badge badge-css\">⬡ CSS</span>\n      <div class=\"card-q\" id=\"card-q\">What are the 4 essential ingredients to create a proper glassmorphism effect?</div>\n      <div class=\"card-flip-hint\">Click to reveal answer</div>\n    </div>\n    <div class=\"face face-back\">\n      <div class=\"card-answer-label\">✦ Answer</div>\n      <div class=\"card-a\" id=\"card-a\">The 4 ingredients are:<br>1. Semi-transparent background: <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">rgba(255,255,255,0.06)</code><br>2. Blur filter: <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">backdrop-filter:blur(20px)</code><br>3. Subtle border: <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">rgba(255,255,255,0.12)</code><br>4. A colorful background <em>behind</em> the glass element</div>\n    </div>\n  </div>\n</div>\n\n<div class=\"progress-area\">\n  <div class=\"progress-label\"><span>Progress</span><span id=\"pct\">17%</span></div>\n  <div class=\"progress-bar\"><div class=\"progress-fill\" id=\"pbar\" style=\"width:17%\"></div></div>\n</div>\n\n<div class=\"nav-btns\">\n  <button class=\"nav-btn\" onclick=\"prevCard()\">← Prev</button>\n  <button class=\"nav-btn primary\" onclick=\"nextCard()\">Next →</button>\n</div>\n<div class=\"deck-known\" id=\"known-count\">0 of 6 cards mastered</div>\n\n<script>\nconst cards=[\n  {badge:'css',label:'CSS',q:'What are the 4 essential ingredients to create a proper glassmorphism effect?',a:'1. Semi-transparent bg: rgba(255,255,255,0.06)<br>2. backdrop-filter: blur(20px)<br>3. Border: rgba(255,255,255,0.12)<br>4. A colorful background <em>behind</em> the element'},\n  {badge:'concept',label:'Concept',q:'What is the difference between box-shadow and drop-shadow() in CSS?',a:'<b>box-shadow</b> casts a shadow from the element\\'s box/border-box — it ignores transparent areas.<br><br><b>drop-shadow()</b> is a CSS filter that follows the actual rendered shape including transparent regions, like a PNG cutout.'},\n  {badge:'css',label:'CSS',q:'How do you create animated gradient text in CSS?',a:'Use <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">background: linear-gradient(90deg, #00d4ff, #7c3aed)</code> on the element, then set <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">-webkit-background-clip: text</code> and <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">-webkit-text-fill-color: transparent</code>'},\n  {badge:'js',label:'JS',q:'How do you implement a smooth 3D mouse-track tilt effect on a card?',a:'Listen to mousemove, calculate x/y offset from card center (normalize to -0.5 to 0.5), then apply: <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">transform: perspective(600px) rotateX(${y*-24}deg) rotateY(${x*24}deg)</code>. Reset on mouseleave with transition.'},\n  {badge:'css',label:'CSS',q:'What CSS property creates the organic blob morphing animation?',a:'Animating <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">border-radius</code> with 8 values (e.g. 60% 40% 30% 70% / 60% 30% 70% 40%) in a keyframe animation. Each frame has a different set of 8 values creating the organic shape shift.'},\n  {badge:'concept',label:'Concept',q:'What is the cubic-bezier(.19,1,.22,1) curve used for and why is it preferred?',a:'This is an exponential ease-out curve — it starts fast and decelerates very smoothly. It mimics natural physics better than the built-in <code style=\"font-family:Space Mono;font-size:11px;color:#00d4ff\">ease-out</code>. Ideal for UI elements entering the screen, hover state changes, and any motion that should feel snappy yet elegant.'}\n];\nlet idx=0;let flipped=false;let known=new Set();\nfunction render(){\n  const c=cards[idx];\n  document.getElementById('card-q').innerHTML=c.q;\n  document.getElementById('card-a').innerHTML=c.a;\n  document.getElementById('current').textContent=idx+1;\n  document.getElementById('total').textContent=cards.length;\n  const pct=Math.round(((idx+1)/cards.length)*100);\n  document.getElementById('pct').textContent=pct+'%';\n  document.getElementById('pbar').style.width=pct+'%';\n  document.getElementById('known-count').textContent=known.size+' of '+cards.length+' cards mastered';\n  const badge=document.querySelector('.card-badge');\n  badge.className='card-badge badge-'+c.badge;\n  badge.textContent='⬡ '+c.label;\n  if(flipped){document.getElementById('card').classList.remove('flipped');flipped=false;}\n}\nfunction flipCard(){\n  flipped=!flipped;\n  document.getElementById('card').classList.toggle('flipped',flipped);\n  if(flipped) known.add(idx);\n  document.getElementById('known-count').textContent=known.size+' of '+cards.length+' cards mastered';\n}\nfunction nextCard(){idx=(idx+1)%cards.length;flipped=false;render();}\nfunction prevCard(){idx=(idx-1+cards.length)%cards.length;flipped=false;render();}\nrender();\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "pricing_cards": {
+      "description": "Three-tier pricing card grid with free/pro/enterprise tiers. Featured card has gradient border, glow effect, and 'Most Popular' badge. Feature lists with check/cross icons. Toggle for monthly/annual billing.",
+      "tags": ["HTML", "CSS", "JS"],
+      "key_rules": [
+        "Grid: 3 columns, center card is featured (scale: 1.03, glow, gradient border)",
+        "Price display: Bebas Neue 72px for number, small DM Sans for currency/period",
+        "Feature rows: 14px DM Sans, green check for included, muted strike for excluded",
+        "CTA buttons: primary (gradient) for featured, ghost for others",
+        "Billing toggle: pill switch animated in CSS"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>Pricing</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--card:#0d1420;--border:#1a2535;\n  --cyan:#00d4ff;--violet:#7c3aed;--pink:#ec4899;\n  --green:#10b981;--text:#ddeeff;--muted:#4a6070;--muted2:#6a8899;\n}\nbody{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);padding:80px 24px;\n  background-image:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.2) 0%,transparent 60%);}\n.pricing-head{text-align:center;margin-bottom:56px;}\n.pricing-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,96px);line-height:.9;\n  background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;\n  -webkit-text-fill-color:transparent;background-clip:text;}\n.pricing-sub{color:var(--muted2);font-size:16px;margin-top:16px;}\n.toggle-wrap{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:28px;}\n.toggle-label{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted2);letter-spacing:.08em;}\n.toggle-label.active{color:var(--cyan);}\n.toggle{\n  width:52px;height:28px;background:var(--border);border-radius:100px;\n  position:relative;cursor:pointer;transition:background .3s;\n  border:1px solid rgba(0,212,255,.15);\n}\n.toggle.on{background:rgba(0,212,255,.15);}\n.toggle::after{\n  content:'';position:absolute;width:20px;height:20px;\n  background:var(--muted2);border-radius:50%;top:3px;left:4px;\n  transition:all .3s cubic-bezier(.77,0,.18,1);\n}\n.toggle.on::after{background:var(--cyan);transform:translateX(24px);}\n.save-badge{\n  font-family:'Space Mono',monospace;font-size:10px;\n  color:var(--green);border:1px solid rgba(16,185,129,.3);\n  background:rgba(16,185,129,.08);padding:3px 10px;border-radius:100px;\n  letter-spacing:.08em;\n}\n.pricing-grid{\n  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;\n  max-width:1000px;margin:0 auto;\n  align-items:center;\n}\n@media(max-width:768px){.pricing-grid{grid-template-columns:1fr;max-width:400px;}}\n.plan{\n  background:var(--card);border:1px solid var(--border);\n  border-radius:20px;padding:36px;position:relative;\n  transition:transform .2s,box-shadow .2s;\n}\n.plan:hover{transform:translateY(-4px);}\n.plan.featured{\n  border-color:rgba(0,212,255,.35);\n  box-shadow:0 0 60px rgba(0,212,255,.12),0 20px 40px rgba(0,0,0,.4);\n  transform:scale(1.03);\n  background:linear-gradient(160deg,#0d1f35,#0d1420);\n}\n.plan.featured:hover{transform:scale(1.03) translateY(-4px);}\n.popular-badge{\n  position:absolute;top:-14px;left:50%;transform:translateX(-50%);\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n  color:#000;font-family:'Space Mono',monospace;font-size:10px;\n  font-weight:700;letter-spacing:.1em;text-transform:uppercase;\n  padding:5px 20px;border-radius:100px;white-space:nowrap;\n}\n.plan-name{\n  font-family:'Space Mono',monospace;font-size:12px;\n  letter-spacing:.15em;text-transform:uppercase;\n  color:var(--muted2);margin-bottom:12px;\n}\n.plan.featured .plan-name{color:var(--cyan);}\n.plan-price{\n  display:flex;align-items:flex-start;gap:4px;\n  margin-bottom:8px;\n}\n.price-curr{font-size:20px;color:var(--muted2);margin-top:14px;}\n.price-num{\n  font-family:'Bebas Neue',sans-serif;\n  font-size:72px;line-height:1;color:var(--text);\n}\n.plan.featured .price-num{color:var(--cyan);}\n.price-per{font-size:13px;color:var(--muted);align-self:flex-end;margin-bottom:10px;}\n.plan-desc{font-size:14px;color:var(--muted2);margin-bottom:28px;line-height:1.6;}\n.plan-divider{height:1px;background:var(--border);margin-bottom:24px;}\n.features{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:12px;}\n.feature-item{display:flex;align-items:center;gap:12px;font-size:14px;}\n.feature-item.included{color:var(--text);}\n.feature-item.excluded{color:var(--muted);text-decoration:line-through;}\n.check{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;}\n.check.yes{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.3);}\n.check.no{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--border);}\n.plan-btn{\n  width:100%;padding:14px;\n  border-radius:12px;border:none;\n  font-family:'Space Mono',monospace;font-size:12px;\n  letter-spacing:.08em;text-transform:uppercase;\n  cursor:pointer;transition:all .25s;\n}\n.plan-btn.ghost{\n  background:transparent;border:1px solid var(--border);\n  color:var(--muted2);\n}\n.plan-btn.ghost:hover{border-color:rgba(0,212,255,.3);color:var(--cyan);}\n.plan-btn.grad{\n  background:linear-gradient(135deg,var(--cyan),var(--violet));\n  color:#000;font-weight:700;\n}\n.plan-btn.grad:hover{box-shadow:0 8px 28px rgba(0,212,255,.4);transform:translateY(-2px);}\n</style>\n</head>\n<body>\n<div class=\"pricing-head\">\n  <h2 class=\"pricing-title\">Simple Pricing</h2>\n  <p class=\"pricing-sub\">Start free. Scale when you're ready. No surprises.</p>\n  <div class=\"toggle-wrap\">\n    <span class=\"toggle-label active\" id=\"lbl-mo\">Monthly</span>\n    <div class=\"toggle\" id=\"toggle\" onclick=\"toggleBill()\"></div>\n    <span class=\"toggle-label\" id=\"lbl-yr\">Annual</span>\n    <span class=\"save-badge\">Save 30%</span>\n  </div>\n</div>\n\n<div class=\"pricing-grid\">\n  <div class=\"plan\">\n    <div class=\"plan-name\">Starter</div>\n    <div class=\"plan-price\">\n      <span class=\"price-curr\">$</span>\n      <span class=\"price-num\" data-mo=\"0\" data-yr=\"0\">0</span>\n      <span class=\"price-per\">/mo</span>\n    </div>\n    <div class=\"plan-desc\">Perfect for side projects and exploration.</div>\n    <div class=\"plan-divider\"></div>\n    <ul class=\"features\">\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>3 Projects</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>10GB Storage</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Community Support</li>\n      <li class=\"feature-item excluded\"><span class=\"check no\">×</span>Custom Domain</li>\n      <li class=\"feature-item excluded\"><span class=\"check no\">×</span>Analytics Dashboard</li>\n      <li class=\"feature-item excluded\"><span class=\"check no\">×</span>Team Members</li>\n    </ul>\n    <button class=\"plan-btn ghost\">Get Started Free</button>\n  </div>\n\n  <div class=\"plan featured\">\n    <div class=\"popular-badge\">✦ Most Popular</div>\n    <div class=\"plan-name\">Pro</div>\n    <div class=\"plan-price\">\n      <span class=\"price-curr\">$</span>\n      <span class=\"price-num\" data-mo=\"49\" data-yr=\"34\">49</span>\n      <span class=\"price-per\">/mo</span>\n    </div>\n    <div class=\"plan-desc\">For professionals who demand the best tools.</div>\n    <div class=\"plan-divider\"></div>\n    <ul class=\"features\">\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Unlimited Projects</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>500GB Storage</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Priority Support</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Custom Domain</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Analytics Dashboard</li>\n      <li class=\"feature-item excluded\"><span class=\"check no\">×</span>Team Members</li>\n    </ul>\n    <button class=\"plan-btn grad\">Start Pro Trial →</button>\n  </div>\n\n  <div class=\"plan\">\n    <div class=\"plan-name\">Enterprise</div>\n    <div class=\"plan-price\">\n      <span class=\"price-curr\">$</span>\n      <span class=\"price-num\" data-mo=\"149\" data-yr=\"104\">149</span>\n      <span class=\"price-per\">/mo</span>\n    </div>\n    <div class=\"plan-desc\">Built for teams that build at scale.</div>\n    <div class=\"plan-divider\"></div>\n    <ul class=\"features\">\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Unlimited Projects</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>2TB Storage</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>24/7 Dedicated Support</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Custom Domain</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Advanced Analytics</li>\n      <li class=\"feature-item included\"><span class=\"check yes\">✓</span>Unlimited Team Members</li>\n    </ul>\n    <button class=\"plan-btn ghost\">Contact Sales</button>\n  </div>\n</div>\n\n<script>\nlet annual=false;\nfunction toggleBill(){\n  annual=!annual;\n  document.getElementById('toggle').classList.toggle('on',annual);\n  document.getElementById('lbl-mo').classList.toggle('active',!annual);\n  document.getElementById('lbl-yr').classList.toggle('active',annual);\n  document.querySelectorAll('.price-num').forEach(el=>{\n    el.textContent=annual?el.dataset.yr:el.dataset.mo;\n  });\n}\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "modal_dialog": {
+      "description": "Dark glassmorphism modal dialog with animated entrance (scaleIn + fadeUp), backdrop blur overlay, close button, and gradient accent header. Trap focus inside. Click backdrop to dismiss.",
+      "tags": ["HTML", "CSS", "JS"],
+      "key_rules": [
+        "Overlay: rgba(0,0,0,.7) with backdrop-filter:blur(8px)",
+        "Modal enters: scale(.9) → scale(1) + opacity 0→1, .4s cubic-bezier(.19,1,.22,1)",
+        "Max-width: 520px, border-radius: 20px, glass card background",
+        "Header: 3px gradient top border (cyan→violet)",
+        "Close button: top-right, 32px circle, hover: rotate 90deg"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>Modal</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--card:#0d1420;--border:#1a2535;\n  --cyan:#00d4ff;--violet:#7c3aed;--text:#ddeeff;--muted2:#6a8899;\n}\nbody{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);\n  min-height:100vh;display:flex;align-items:center;justify-content:center;\n  background-image:radial-gradient(ellipse at 50% 50%,rgba(124,58,237,.12) 0%,transparent 60%);}\n\n.trigger-btn{\n  padding:14px 36px;\n  background:linear-gradient(135deg,var(--cyan),var(--violet));\n  border:none;border-radius:100px;\n  font-family:'Space Mono',monospace;font-size:12px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:#000;font-weight:700;cursor:pointer;\n  transition:transform .2s,box-shadow .2s;\n}\n.trigger-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,212,255,.4);}\n\n.overlay{\n  position:fixed;inset:0;\n  background:rgba(0,0,0,.75);\n  backdrop-filter:blur(8px);\n  display:flex;align-items:center;justify-content:center;\n  padding:24px;\n  opacity:0;pointer-events:none;\n  transition:opacity .3s;\n  z-index:999;\n}\n.overlay.open{opacity:1;pointer-events:all;}\n.modal{\n  background:var(--card);\n  border:1px solid var(--border);\n  border-radius:20px;\n  width:100%;max-width:520px;\n  overflow:hidden;\n  position:relative;\n  transform:scale(.88) translateY(20px);\n  transition:transform .4s cubic-bezier(.19,1,.22,1),opacity .4s;\n  opacity:0;\n  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);\n}\n.overlay.open .modal{transform:scale(1) translateY(0);opacity:1;}\n.modal-top{height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));}\n.modal-header{\n  padding:28px 32px 20px;\n  display:flex;align-items:flex-start;justify-content:space-between;\n  border-bottom:1px solid var(--border);\n}\n.modal-title{\n  font-family:'Bebas Neue',sans-serif;font-size:32px;\n  line-height:1;\n}\n.modal-subtitle{\n  font-size:13px;color:var(--muted2);margin-top:4px;\n}\n.close-btn{\n  width:32px;height:32px;border-radius:50%;\n  background:rgba(255,255,255,.05);border:1px solid var(--border);\n  color:var(--muted2);font-size:16px;\n  display:flex;align-items:center;justify-content:center;\n  cursor:pointer;flex-shrink:0;margin-left:16px;\n  transition:all .25s;\n}\n.close-btn:hover{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3);color:#ef4444;transform:rotate(90deg);}\n.modal-body{padding:28px 32px;}\n.modal-text{font-size:15px;color:var(--muted2);line-height:1.7;margin-bottom:24px;}\n.modal-input-wrap{margin-bottom:20px;}\n.modal-label{\n  font-family:'Space Mono',monospace;font-size:10px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:var(--muted2);margin-bottom:8px;display:block;\n}\n.modal-input{\n  width:100%;padding:12px 16px;\n  background:rgba(255,255,255,.03);\n  border:1px solid var(--border);border-radius:10px;\n  color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;\n  outline:none;transition:border-color .2s,box-shadow .2s;\n}\n.modal-input:focus{\n  border-color:rgba(0,212,255,.4);\n  box-shadow:0 0 0 3px rgba(0,212,255,.08);\n}\n.modal-footer{\n  padding:20px 32px 28px;\n  display:flex;gap:12px;justify-content:flex-end;\n  border-top:1px solid var(--border);\n}\n.btn-cancel{\n  padding:11px 24px;\n  background:transparent;border:1px solid var(--border);\n  border-radius:10px;color:var(--muted2);\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.08em;cursor:pointer;\n  transition:all .2s;\n}\n.btn-cancel:hover{border-color:rgba(255,255,255,.2);color:var(--text);}\n.btn-confirm{\n  padding:11px 28px;\n  background:linear-gradient(135deg,var(--cyan),var(--violet));\n  border:none;border-radius:10px;\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.08em;color:#000;font-weight:700;\n  cursor:pointer;transition:all .2s;\n}\n.btn-confirm:hover{box-shadow:0 6px 20px rgba(0,212,255,.35);transform:translateY(-1px);}\n</style>\n</head>\n<body>\n<button class=\"trigger-btn\" onclick=\"openModal()\">Open Modal ↗</button>\n\n<div class=\"overlay\" id=\"overlay\" onclick=\"handleOverlay(event)\">\n  <div class=\"modal\" id=\"modal\" role=\"dialog\" aria-modal=\"true\">\n    <div class=\"modal-top\"></div>\n    <div class=\"modal-header\">\n      <div>\n        <div class=\"modal-title\">Confirm Action</div>\n        <div class=\"modal-subtitle\">This action requires your attention</div>\n      </div>\n      <button class=\"close-btn\" onclick=\"closeModal()\">✕</button>\n    </div>\n    <div class=\"modal-body\">\n      <p class=\"modal-text\">You are about to deploy to production. Please confirm your deployment name and ensure all tests have passed before proceeding.</p>\n      <div class=\"modal-input-wrap\">\n        <label class=\"modal-label\">Deployment Name</label>\n        <input class=\"modal-input\" type=\"text\" placeholder=\"e.g. release-v2.4.0\" />\n      </div>\n      <div class=\"modal-input-wrap\">\n        <label class=\"modal-label\">Confirmation Code</label>\n        <input class=\"modal-input\" type=\"text\" placeholder=\"Enter code from your authenticator\" />\n      </div>\n    </div>\n    <div class=\"modal-footer\">\n      <button class=\"btn-cancel\" onclick=\"closeModal()\">Cancel</button>\n      <button class=\"btn-confirm\">Deploy Now →</button>\n    </div>\n  </div>\n</div>\n<script>\nfunction openModal(){document.getElementById('overlay').classList.add('open');}\nfunction closeModal(){document.getElementById('overlay').classList.remove('open');}\nfunction handleOverlay(e){if(e.target===document.getElementById('overlay'))closeModal();}\ndocument.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "tab_navigation": {
+      "description": "Sliding-indicator tab system with animated active pill/underline, content fade transitions, badge counts, and icon support. Used for dashboard panels, settings pages, and feature sections.",
+      "tags": ["HTML", "CSS", "JS"],
+      "key_rules": [
+        "Active tab indicator slides via CSS transform translateX, not toggling classes",
+        "Tab content transitions: opacity + translateY(8px) → translateY(0)",
+        "Tab bar: horizontal scroll on mobile with no scrollbar visible",
+        "Active tab text: --cyan; inactive: --muted2 with hover to --text",
+        "Pill/underline indicator: gradient cyan→violet"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>Tabs</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--surface:#090e16;--card:#0d1420;\n  --border:#1a2535;--cyan:#00d4ff;--violet:#7c3aed;\n  --green:#10b981;--orange:#f59e0b;\n  --text:#ddeeff;--muted:#4a6070;--muted2:#6a8899;\n}\nbody{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);\n  padding:60px 24px;\n  background-image:radial-gradient(ellipse at 70% 20%,rgba(0,212,255,.07) 0%,transparent 50%);}\n.panel{max-width:720px;margin:0 auto;}\n.panel-title{font-family:'Bebas Neue',sans-serif;font-size:48px;\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;\n  margin-bottom:8px;}\n.panel-sub{color:var(--muted2);font-size:14px;margin-bottom:36px;}\n.tab-bar-wrap{\n  border-bottom:1px solid var(--border);\n  position:relative;margin-bottom:36px;\n  overflow-x:auto;\n  scrollbar-width:none;\n}\n.tab-bar-wrap::-webkit-scrollbar{display:none;}\n.tab-bar{display:flex;gap:0;position:relative;white-space:nowrap;}\n.tab{\n  padding:14px 24px;\n  font-family:'Space Mono',monospace;font-size:11px;\n  letter-spacing:.1em;text-transform:uppercase;\n  color:var(--muted2);cursor:pointer;\n  display:flex;align-items:center;gap:8px;\n  transition:color .2s;position:relative;\n  border-bottom:2px solid transparent;\n  user-select:none;\n}\n.tab:hover{color:var(--text);}\n.tab.active{color:var(--cyan);border-bottom-color:var(--cyan);}\n.tab-badge{\n  font-size:10px;padding:2px 7px;border-radius:100px;\n  font-weight:700;line-height:1.4;\n}\n.badge-cyan{background:rgba(0,212,255,.15);color:var(--cyan);}\n.badge-orange{background:rgba(245,158,11,.15);color:var(--orange);}\n.badge-green{background:rgba(16,185,129,.15);color:var(--green);}\n.tab-content-wrap{position:relative;min-height:300px;}\n.tab-pane{\n  position:absolute;inset:0;\n  opacity:0;pointer-events:none;\n  transform:translateY(12px);\n  transition:opacity .3s,transform .3s cubic-bezier(.19,1,.22,1);\n}\n.tab-pane.active{\n  opacity:1;pointer-events:all;\n  transform:translateY(0);position:relative;\n}\n.content-card{\n  background:var(--card);border:1px solid var(--border);\n  border-radius:16px;padding:28px;\n  margin-bottom:16px;\n}\n.content-card-title{\n  font-family:'Space Mono',monospace;font-size:13px;\n  color:var(--cyan);letter-spacing:.05em;margin-bottom:8px;\n}\n.content-card-body{font-size:14px;color:var(--muted2);line-height:1.7;}\n.stat-row{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap;}\n.stat-box{\n  flex:1;min-width:120px;background:rgba(0,212,255,.04);\n  border:1px solid rgba(0,212,255,.12);border-radius:12px;\n  padding:16px;text-align:center;\n}\n.stat-box-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--cyan);line-height:1;}\n.stat-box-label{font-size:11px;color:var(--muted);margin-top:4px;font-family:'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;}\n</style>\n</head>\n<body>\n<div class=\"panel\">\n  <div class=\"panel-title\">Dashboard</div>\n  <div class=\"panel-sub\">Monitor your project metrics and deployments in real time.</div>\n\n  <div class=\"tab-bar-wrap\">\n    <div class=\"tab-bar\">\n      <div class=\"tab active\" onclick=\"switchTab(0,this)\">Overview</div>\n      <div class=\"tab\" onclick=\"switchTab(1,this)\">Analytics <span class=\"tab-badge badge-cyan\">New</span></div>\n      <div class=\"tab\" onclick=\"switchTab(2,this)\">Deployments <span class=\"tab-badge badge-orange\">3</span></div>\n      <div class=\"tab\" onclick=\"switchTab(3,this)\">Team <span class=\"tab-badge badge-green\">8</span></div>\n      <div class=\"tab\" onclick=\"switchTab(4,this)\">Settings</div>\n    </div>\n  </div>\n\n  <div class=\"tab-content-wrap\">\n    <div class=\"tab-pane active\" id=\"pane-0\">\n      <div class=\"content-card\">\n        <div class=\"content-card-title\">✦ Project Overview</div>\n        <div class=\"content-card-body\">Your project is healthy and running across 3 regions. Last deployment was 2 hours ago. All services are online with 99.98% uptime over the last 30 days.</div>\n      </div>\n      <div class=\"stat-row\">\n        <div class=\"stat-box\"><div class=\"stat-box-num\">99.9</div><div class=\"stat-box-label\">Uptime %</div></div>\n        <div class=\"stat-box\"><div class=\"stat-box-num\">142</div><div class=\"stat-box-label\">Requests/s</div></div>\n        <div class=\"stat-box\"><div class=\"stat-box-num\">48ms</div><div class=\"stat-box-label\">Avg Latency</div></div>\n        <div class=\"stat-box\"><div class=\"stat-box-num\">3</div><div class=\"stat-box-label\">Regions</div></div>\n      </div>\n    </div>\n    <div class=\"tab-pane\" id=\"pane-1\">\n      <div class=\"content-card\">\n        <div class=\"content-card-title\">📈 Analytics</div>\n        <div class=\"content-card-body\">This week: 84,230 total page views (+18% vs last week). Top pages: /home (34%), /pricing (22%), /docs (19%). Avg session: 3m 42s. Bounce rate: 28%.</div>\n      </div>\n    </div>\n    <div class=\"tab-pane\" id=\"pane-2\">\n      <div class=\"content-card\">\n        <div class=\"content-card-title\">🚀 Deployments</div>\n        <div class=\"content-card-body\">3 active deployments. Latest: <strong style=\"color:#00d4ff\">v2.4.1</strong> (2h ago) — Production ✓. <strong style=\"color:#f59e0b\">v2.4.0</strong> (1d ago) — Staging ✓. <strong style=\"color:#6a8899\">v2.3.9</strong> (3d ago) — Archived.</div>\n      </div>\n    </div>\n    <div class=\"tab-pane\" id=\"pane-3\">\n      <div class=\"content-card\">\n        <div class=\"content-card-title\">👥 Team</div>\n        <div class=\"content-card-body\">8 active members across Engineering (4), Design (2), DevOps (2). 2 pending invitations. Admin: Alex Chen. All members have 2FA enabled.</div>\n      </div>\n    </div>\n    <div class=\"tab-pane\" id=\"pane-4\">\n      <div class=\"content-card\">\n        <div class=\"content-card-title\">⚙ Settings</div>\n        <div class=\"content-card-body\">Project: ProCode Dashboard · Region: US-East-1 · Build: Next.js 14 · Node: 20.x · Auto-deploy: Enabled on main branch push.</div>\n      </div>\n    </div>\n  </div>\n</div>\n<script>\nfunction switchTab(idx,el){\n  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));\n  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));\n  el.classList.add('active');\n  document.getElementById('pane-'+idx).classList.add('active');\n}\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "stats_dashboard": {
+      "description": "Bento-grid stats dashboard with KPI cards, sparkline graphs, progress bars, and status badges. Dark glassmorphism cards with glow accents and animated number counters.",
+      "tags": ["HTML", "CSS", "JS", "Canvas"],
+      "key_rules": [
+        "Bento grid: asymmetric layout using CSS Grid, no equal columns",
+        "KPI number: Bebas Neue, large, --cyan or gradient color",
+        "Change indicator: green up arrow for positive, red for negative",
+        "Sparkline: lightweight Canvas or SVG path, stroke only, no fill",
+        "Status dot: pulsing green circle animation for 'live' indicators"
+      ],
+      "code": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n<title>Stats Dashboard</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap\" rel=\"stylesheet\"/>\n<style>\n*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}\n:root{\n  --bg:#05080d;--surface:#090e16;--card:#0d1420;\n  --border:#1a2535;--cyan:#00d4ff;--violet:#7c3aed;\n  --green:#10b981;--orange:#f59e0b;--pink:#ec4899;--red:#ef4444;\n  --text:#ddeeff;--muted:#4a6070;--muted2:#6a8899;\n}\nbody{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px;\n  background-image:radial-gradient(ellipse at 30% 20%,rgba(124,58,237,.1) 0%,transparent 50%);}\n.dash-title{font-family:'Bebas Neue',sans-serif;font-size:48px;\n  background:linear-gradient(90deg,var(--cyan),var(--violet));\n  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;\n  margin-bottom:4px;}\n.dash-sub{color:var(--muted2);font-size:13px;font-family:'Space Mono',monospace;\n  letter-spacing:.05em;margin-bottom:32px;\n  display:flex;align-items:center;gap:10px;}\n.live-dot{\n  width:8px;height:8px;border-radius:50%;\n  background:var(--green);\n  box-shadow:0 0 8px var(--green);\n  animation:livePulse 2s ease-in-out infinite;\n}\n@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}\n.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:16px;max-width:1100px;}\n@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr);}}\n@media(max-width:500px){.bento{grid-template-columns:1fr;}}\n.bcard{\n  background:var(--card);border:1px solid var(--border);\n  border-radius:16px;padding:24px;\n  position:relative;overflow:hidden;\n  transition:border-color .2s,transform .2s;\n}\n.bcard:hover{border-color:rgba(0,212,255,.2);transform:translateY(-2px);}\n.bcard.wide{grid-column:span 2;}\n.bcard.tall{grid-row:span 2;}\n.bcard-label{\n  font-family:'Space Mono',monospace;font-size:10px;\n  letter-spacing:.12em;text-transform:uppercase;\n  color:var(--muted);margin-bottom:14px;\n  display:flex;align-items:center;justify-content:space-between;\n}\n.bcard-num{\n  font-family:'Bebas Neue',sans-serif;\n  font-size:52px;line-height:1;color:var(--text);\n  margin-bottom:6px;\n}\n.bcard-num.cyan{color:var(--cyan);}\n.bcard-num.violet{color:var(--violet);}\n.bcard-num.green{color:var(--green);}\n.bcard-change{\n  font-size:13px;display:flex;align-items:center;gap:5px;\n  font-family:'Space Mono',monospace;\n}\n.change-up{color:var(--green);}\n.change-down{color:var(--red);}\n.progress-wrap{margin-top:16px;}\n.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted2);margin-bottom:6px;}\n.pbar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:14px;}\n.pfill{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(.19,1,.22,1);}\n.pfill.cyan{background:linear-gradient(90deg,var(--cyan),var(--violet));}\n.pfill.green{background:linear-gradient(90deg,var(--green),var(--cyan));}\n.pfill.orange{background:linear-gradient(90deg,var(--orange),var(--pink));}\n.activity-list{margin-top:12px;display:flex;flex-direction:column;gap:10px;}\n.activity-item{display:flex;align-items:center;gap:12px;font-size:13px;}\n.act-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}\n.act-text{color:var(--muted2);flex:1;}\n.act-time{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}\n</style>\n</head>\n<body>\n<div class=\"dash-title\">Analytics</div>\n<div class=\"dash-sub\"><div class=\"live-dot\"></div> Live · Updated just now</div>\n<div class=\"bento\">\n  <div class=\"bcard\">\n    <div class=\"bcard-label\">Revenue <span style=\"color:var(--green)\">↑</span></div>\n    <div class=\"bcard-num cyan\" id=\"rev\">0</div>\n    <div class=\"bcard-change change-up\">↑ 18.4% this month</div>\n  </div>\n  <div class=\"bcard\">\n    <div class=\"bcard-label\">Active Users</div>\n    <div class=\"bcard-num violet\" id=\"users\">0</div>\n    <div class=\"bcard-change change-up\">↑ 7.2% vs last week</div>\n  </div>\n  <div class=\"bcard\">\n    <div class=\"bcard-label\">Conversion</div>\n    <div class=\"bcard-num green\" id=\"conv\">0%</div>\n    <div class=\"bcard-change change-down\">↓ 0.8% vs last month</div>\n  </div>\n  <div class=\"bcard\">\n    <div class=\"bcard-label\">Avg Session</div>\n    <div class=\"bcard-num\" id=\"sess\">0m</div>\n    <div class=\"bcard-change change-up\">↑ 12s improvement</div>\n  </div>\n  <div class=\"bcard wide\">\n    <div class=\"bcard-label\">Channel Performance</div>\n    <div class=\"progress-wrap\">\n      <div class=\"progress-row\"><span>Organic Search</span><span>64%</span></div>\n      <div class=\"pbar\"><div class=\"pfill cyan\" style=\"width:0%\" data-w=\"64%\"></div></div>\n      <div class=\"progress-row\"><span>Direct</span><span>48%</span></div>\n      <div class=\"pbar\"><div class=\"pfill green\" style=\"width:0%\" data-w=\"48%\"></div></div>\n      <div class=\"progress-row\"><span>Social</span><span>31%</span></div>\n      <div class=\"pbar\"><div class=\"pfill orange\" style=\"width:0%\" data-w=\"31%\"></div></div>\n    </div>\n  </div>\n  <div class=\"bcard wide\">\n    <div class=\"bcard-label\">Recent Activity</div>\n    <div class=\"activity-list\">\n      <div class=\"activity-item\"><div class=\"act-dot\" style=\"background:var(--cyan)\"></div><span class=\"act-text\">New user signup from US — alex@email.com</span><span class=\"act-time\">2m ago</span></div>\n      <div class=\"activity-item\"><div class=\"act-dot\" style=\"background:var(--green)\"></div><span class=\"act-text\">Payment processed — Pro Plan $49</span><span class=\"act-time\">6m ago</span></div>\n      <div class=\"activity-item\"><div class=\"act-dot\" style=\"background:var(--orange)\"></div><span class=\"act-text\">Deploy v2.4.2 pushed to production</span><span class=\"act-time\">14m ago</span></div>\n      <div class=\"activity-item\"><div class=\"act-dot\" style=\"background:var(--violet)\"></div><span class=\"act-text\">Support ticket #1042 resolved</span><span class=\"act-time\">31m ago</span></div>\n    </div>\n  </div>\n</div>\n<script>\nfunction countUp(el,target,prefix='',suffix='',dur=1800){\n  let s=0;const step=target/(dur/16);\n  (function tick(){s=Math.min(s+step,target);el.textContent=prefix+Math.floor(s)+suffix;if(s<target)requestAnimationFrame(tick);})()\n}\nwindow.addEventListener('load',()=>{\n  countUp(document.getElementById('rev'),84200,'$','');\n  countUp(document.getElementById('users'),12480);\n  countUp(document.getElementById('conv'),4,'','%');\n  countUp(document.getElementById('sess'),3,'','m');\n  setTimeout(()=>{\n    document.querySelectorAll('.pfill').forEach(el=>{\n      el.style.width=el.dataset.w;\n    });\n  },300);\n});\n</script>\n</body>\n</html>"
+      }
+    },
+
+    "feature_cards_grid": {
+      "description": "6-card feature grid with icon, gradient top border reveal on hover, subtle number watermark, and animated micro-interaction. Used in landing pages to showcase product capabilities.",
+      "tags": ["HTML", "CSS"],
+      "key_rules": [
+        "Grid: repeat(auto-fill, minmax(320px, 1fr)), gap 20px",
+        "Each card: dark card background, 1px border, 16-20px radius",
+        "Top gradient border: 2px, reveals on hover via opacity transition",
+        "Ghost number watermark: Bebas Neue, large, very low opacity, top-right",
+        "Icon: 28-32px emoji or SVG, no background box needed",
+        "Hover: translateY(-4px) + border-color rgba(cyan, .3)"
+      ]
+    },
+
+    "tooltip": {
+      "description": "Custom CSS tooltip with glassmorphism style, arrow pointer, and fade+slide animation. Supports top/bottom/left/right placement via data-tip-pos attribute.",
+      "tags": ["HTML", "CSS"],
+      "key_rules": [
+        "Tooltip: absolute positioned, backdrop-filter:blur(12px), rgba bg",
+        "Arrow: CSS triangle using ::after border trick, matches tooltip bg",
+        "Appear: opacity 0→1 + translateY(4px)→0 on parent hover, .2s delay",
+        "Font: Space Mono 11px, white-space: nowrap",
+        "Max-width: 220px for multiline tips"
+      ]
+    },
+
+    "badge_system": {
+      "description": "Complete badge/tag/chip system with color variants, icons, dismissible X button, and size variants (sm/md/lg).",
+      "tags": ["HTML", "CSS"],
+      "variants": {
+        "cyan": "background:rgba(0,212,255,.1); color:#00d4ff; border:1px solid rgba(0,212,255,.2)",
+        "violet": "background:rgba(124,58,237,.1); color:#7c3aed; border:1px solid rgba(124,58,237,.2)",
+        "green": "background:rgba(16,185,129,.1); color:#10b981; border:1px solid rgba(16,185,129,.2)",
+        "orange": "background:rgba(245,158,11,.1); color:#f59e0b; border:1px solid rgba(245,158,11,.2)",
+        "pink": "background:rgba(236,72,153,.1); color:#ec4899; border:1px solid rgba(236,72,153,.2)",
+        "red": "background:rgba(239,68,68,.1); color:#ef4444; border:1px solid rgba(239,68,68,.2)"
+      },
+      "sizes": {
+        "sm": "font-size:9px; padding:2px 8px; border-radius:4px",
+        "md": "font-size:10px; padding:4px 12px; border-radius:100px",
+        "lg": "font-size:12px; padding:6px 16px; border-radius:8px"
+      }
+    },
+
+    "loader_spinner": {
+      "description": "Collection of loading states: spinning gradient ring, pulsing dots, skeleton screens, and progress bar. All use CSS animations only, no JS required.",
+      "tags": ["HTML", "CSS"],
+      "key_rules": [
+        "Gradient spinner: conic-gradient(from 0deg, #00d4ff, #7c3aed, transparent)",
+        "Mask center using inner circle with same background as card",
+        "Pulse dots: 3 dots, each with animation-delay offset",
+        "Skeleton: shimmer effect using linear-gradient sliding animation",
+        "All animations: ease-in-out, reasonable duration (0.8s-1.5s)"
+      ]
+    },
+
+    "toast_notifications": {
+      "description": "Toast notification system with success/error/warning/info variants, slide-in from right animation, auto-dismiss with progress bar, and stacking support.",
+      "tags": ["HTML", "CSS", "JS"],
+      "key_rules": [
+        "Position: fixed bottom-right, z-index 9999, 16px from edges",
+        "Enter: translateX(120%) → translateX(0), .4s cubic ease-out",
+        "Exit: translateX(120%) + opacity 0, .3s",
+        "Progress bar at bottom drains over auto-dismiss duration (4s default)",
+        "Stack: newer toasts push up existing ones with gap:8px"
+      ]
+    },
+
+    "dark_form": {
+      "description": "Full dark-themed form with floating labels, focus glow, validation states (error/success), password visibility toggle, and submit button with loading state.",
+      "tags": ["HTML", "CSS", "JS"],
+      "key_rules": [
+        "Input bg: rgba(255,255,255,.03), border: var(--border)",
+        "Focus: border-color rgba(cyan,.4) + box-shadow: 0 0 0 3px rgba(cyan,.08)",
+        "Floating label: absolute, transitions from inside input to above on focus/filled",
+        "Error state: border-color red, error message fades in below input",
+        "Submit btn: loading state shows spinner + disabled, success shows checkmark"
+      ]
+    },
+
+    "scroll_marquee": {
+      "description": "Infinitely scrolling marquee/ticker band with logos, text items, or icon+label pairs. Used for trust badges, client logos, or feature callouts.",
+      "tags": ["HTML", "CSS"],
+      "key_rules": [
+        "Duplicate content for seamless loop",
+        "animation: marquee Xs linear infinite on inner container",
+        "@keyframes marquee: from translateX(0) to translateX(-50%)",
+        "Fade edges: mask-image linear-gradient(left, transparent, black 10%, black 90%, transparent)",
+        "Pause on hover: animation-play-state: paused"
+      ]
+    }
+  },
+
+  "training_prompts": {
+    "description": "Ready-to-use prompt templates for generating ProCode-quality ERB components",
+    "prompts": [
+      {
+        "label": "Complete Flashcard Deck",
+        "prompt": "Build a single HTML file Hiver-style flashcard deck for [SUBJECT]. Dark theme using #05080d background, cyan (#00d4ff) and violet (#7c3aed) accents. Cards flip on click with a 3D perspective rotateY animation. Each card has a category badge, question on front, detailed answer on back. Include Previous/Next navigation, a progress bar, and a 'mastered' counter. Bebas Neue for display, Space Mono for labels, DM Sans for body text. Full code, no placeholders."
+      },
+      {
+        "label": "Sticky Glassmorphism Navbar",
+        "prompt": "Build a single HTML file sticky glassmorphism navbar. Background: rgba(5,8,13,.85) with backdrop-filter:blur(20px). Logo: Bebas Neue gradient text. Nav links: Space Mono 11px uppercase, cyan underline slide-in on hover/active. CTA pill button: gradient cyan→violet. Include mobile hamburger that reveals a dropdown. Active link tracking on scroll using IntersectionObserver. Full working code."
+      },
+      {
+        "label": "Hero Section",
+        "prompt": "Build a single HTML file hero section. Min-height 100vh, centered. Animated gradient mesh background (3-4 stacked radial-gradients with hue-rotate animation). Eyebrow badge (monospace, bordered, transparent bg). Headline: Bebas Neue clamp(64px,14vw,160px) with gradient text on line 2. Subtitle: Playfair Display italic, muted. Two CTA buttons (gradient primary + ghost secondary). Stats row below with animated count-up numbers in cyan. Canvas particle network overlay. Full code."
+      },
+      {
+        "label": "3-Tier Pricing Grid",
+        "prompt": "Build a single HTML file 3-tier pricing component. Dark theme. Three cards: Starter ($0), Pro ($49), Enterprise ($149). Center card (Pro) is featured: scale(1.03), gradient border glow, 'Most Popular' gradient badge at top. Animated billing toggle (monthly/annual) that changes prices. Feature lists with green check / muted X icons. Bebas Neue prices. Full code."
+      },
+      {
+        "label": "Glassmorphism Modal",
+        "prompt": "Build a single HTML file modal dialog component. Trigger button (gradient pill). Backdrop: rgba(0,0,0,.75) blur. Modal: dark glass card, scale+fade entrance animation, gradient top border, title + subtitle header, close X button (rotates 90deg on hover), body with text and two inputs with floating labels, footer with cancel + confirm buttons. Escape key and backdrop click dismiss. Full code."
+      },
+      {
+        "label": "Bento Stats Dashboard",
+        "prompt": "Build a single HTML file analytics dashboard with bento grid layout. KPI cards with Bebas Neue large numbers, change indicators (green/red), progress bars for channel performance, and an activity feed. Live dot with pulse animation. Animated count-up numbers on load. Animated progress bars fill in on load. Dark glassmorphism cards with cyan/violet gradient accents. Full code."
+      },
+      {
+        "label": "Dark Tabbed Panel",
+        "prompt": "Build a single HTML file tabbed content panel. 5 tabs with Space Mono labels, badge counts on some tabs, cyan active indicator (border-bottom). Tab content fades in with translateY(12px)→0 animation on switch. Dark card backgrounds for content panels. Include stats boxes in the overview tab. Full working JS tab switching. Full code."
+      }
+    ]
+  },
+
+  "effects_library": {
+    "glassmorphism": {
+      "css": "background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);",
+      "note": "Always place over a colorful background (radial-gradient) for maximum effect"
+    },
+    "gradient_text": {
+      "css": "background: linear-gradient(90deg, #00d4ff, #7c3aed, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+    },
+    "neon_glow": {
+      "css": "color: #fff; text-shadow: 0 0 10px #00d4ff, 0 0 30px #00d4ff, 0 0 60px #00d4ff, 0 0 100px rgba(0,212,255,0.5); animation: neonFlicker 3s ease-in-out infinite;",
+      "keyframes": "@keyframes neonFlicker { 0%,90%,100%{opacity:1} 92%{opacity:.8} 94%{opacity:1} 96%{opacity:.7} 98%{opacity:1} }"
+    },
+    "gradient_mesh_bg": {
+      "css": "background: radial-gradient(ellipse at 20% 50%, rgba(120,40,200,0.5) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.4) 0%, transparent 45%), radial-gradient(ellipse at 60% 80%, rgba(236,72,153,0.35) 0%, transparent 45%), #080c14; animation: meshAnim 8s ease-in-out infinite alternate;",
+      "keyframes": "@keyframes meshAnim { 0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(30deg)} }"
+    },
+    "morphing_blob": {
+      "css": "width:200px; height:200px; background:linear-gradient(135deg,#00d4ff,#7c3aed); border-radius:60% 40% 30% 70% / 60% 30% 70% 40%; animation:blobMorph 6s ease-in-out infinite; box-shadow:0 0 40px rgba(0,212,255,0.3);",
+      "keyframes": "@keyframes blobMorph { 0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%} 25%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%} 50%{border-radius:50% 60% 30% 60%/30% 40% 60% 50%} 75%{border-radius:40% 60% 60% 40%/60% 30% 40% 60%} }"
+    },
+    "clip_path_reveal": {
+      "css_initial": "clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path 0.8s cubic-bezier(0.77,0,0.18,1);",
+      "css_hover": "clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);"
+    },
+    "scroll_text_marquee": {
+      "css": "display:inline-block; animation:scrollText 8s linear infinite; font-family:'Bebas Neue'; font-size:48px; color:transparent; -webkit-text-stroke:1px rgba(0,212,255,0.5);",
+      "keyframes": "@keyframes scrollText { from{transform:translateX(0)} to{transform:translateX(-50%)} }"
+    },
+    "scanline_crt": {
+      "css": "position:relative; overflow:hidden; /* Apply to container */",
+      "pseudo": "content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px); pointer-events:none;"
+    },
+    "3d_tilt_card": {
+      "js": "el.addEventListener('mousemove', e => { const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5; el.style.transition='none'; el.style.transform=`perspective(600px) rotateX(${y*-24}deg) rotateY(${x*24}deg) scale(1.05)`; }); el.addEventListener('mouseleave',()=>{ el.style.transition='transform .5s cubic-bezier(.19,1,.22,1)'; el.style.transform=''; });"
+    },
+    "canvas_particles": {
+      "js": "See canvas particle system in techniques. Spawn from mouse, connect nearby particles with lines, color #00d4ff, wrap edges, 60fps RAF loop."
+    },
+    "gradient_border_card": {
+      "technique": "Use ::before pseudo-element with gradient background, absolute positioned behind card with border-radius+1px, z-index:-1. Card has solid background. Reveal ::before opacity on hover.",
+      "css": ".card{position:relative;background:var(--card);border-radius:16px;} .card::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,#00d4ff,#7c3aed);border-radius:inherit;z-index:-1;opacity:0;transition:opacity .3s;} .card:hover::before{opacity:1;}"
+    },
+    "magnetic_button": {
+      "css": "padding:16px 36px; background:transparent; border:1px solid rgba(0,212,255,0.4); border-radius:100px; font-family:'Space Mono'; color:#00d4ff; position:relative; overflow:hidden; transition:border-color .2s, color .2s;",
+      "pseudo": "content:''; position:absolute; inset:0; background:linear-gradient(135deg,#00d4ff,#7c3aed); opacity:0; transition:opacity .3s; border-radius:inherit;",
+      "hover": "::before opacity:1; color:#000; border-color:transparent;"
+    },
+    "count_up_animation": {
+      "js": "function countUp(el, target, suffix='', dur=1800){ let s=0; const step=target/(dur/16); (function tick(){ s=Math.min(s+step,target); el.textContent=Math.floor(s)+suffix; if(s<target)requestAnimationFrame(tick); })(); }"
+    }
+  },
+
+  "layout_patterns": {
+    "bento_grid": {
+      "description": "Asymmetric grid layout for dashboards and feature showcases",
+      "css": "display:grid; grid-template-columns:repeat(4,1fr); gap:16px;",
+      "span_helpers": "grid-column:span 2; (wide) | grid-row:span 2; (tall)"
+    },
+    "hero_split": {
+      "description": "50/50 or 60/40 hero split with content left, visual right",
+      "css": "display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; min-height:100vh; padding:0 80px;"
+    },
+    "card_grid": {
+      "css": "display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px;"
+    },
+    "centered_section": {
+      "css": "max-width:1200px; margin:0 auto; padding:0 40px;"
+    },
+    "sticky_sidebar": {
+      "css": "display:grid; grid-template-columns:280px 1fr; gap:40px; align-items:start;",
+      "sidebar": "position:sticky; top:80px;"
+    }
+  },
+
+  "cheatsheet": {
+    "colors": {
+      "--bg": "#05080d",
+      "--surface": "#090e16",
+      "--card": "#0d1420",
+      "--cyan": "#00d4ff",
+      "--violet": "#7c3aed",
+      "--green": "#10b981",
+      "--orange": "#f59e0b",
+      "--pink": "#ec4899",
+      "--red": "#ef4444",
+      "--text": "#ddeeff",
+      "--muted": "#4a6070",
+      "--muted2": "#6a8899"
+    },
+    "gradients": {
+      "hero_text": "linear-gradient(90deg,#00d4ff,#7c3aed,#ec4899)",
+      "primary_btn": "linear-gradient(135deg,#00d4ff,#7c3aed)",
+      "mesh_bg_short": "radial-gradient(ellipse at 20% 50%, rgba(120,40,200,.5), transparent 50%)",
+      "card_shine": "linear-gradient(135deg,rgba(255,255,255,.06),transparent)",
+      "fade_to_bg": "linear-gradient(to bottom,transparent,#05080d)"
+    },
+    "font_imports": {
+      "complete": "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&family=Syne:wght@700&display=swap');"
+    },
+    "animation_easings": {
+      "smooth_exit": "cubic-bezier(.19,1,.22,1)",
+      "sharp_snap": "cubic-bezier(.77,0,.18,1)",
+      "bouncy": "cubic-bezier(.68,-.55,.27,1.55)"
+    },
+    "breakpoints": {
+      "mobile": "max-width:640px",
+      "tablet": "max-width:768px",
+      "desktop_sm": "max-width:1024px"
+    },
+    "always_do": [
+      "Use clamp() for all heading sizes",
+      "Use rgba borders — never opaque solid colors",
+      "Add ::before gradient top border to every card",
+      "Add backdrop-filter:blur() to all navs and modals",
+      "Add transition:.2s cubic ease to every interactive element",
+      "Use Bebas Neue for all display/hero/section headings",
+      "Use Space Mono for all labels, badges, nav items, code",
+      "Use DM Sans for body copy and descriptions",
+      "Add radial-gradient mesh to every hero/page background",
+      "Deliver complete single-file HTML — never truncate code"
+    ],
+    "never_do": [
+      "Plain black (#000) or generic dark (#111 #222) backgrounds",
+      "Default blue browser links",
+      "System fonts for hero text",
+      "Flat single-color cards with no depth",
+      "Hard opaque borders (border:1px solid #333)",
+      "Missing hover states on interactive elements",
+      "Cutting code short with '...' or comments like '// add more here'",
+      "Generic gray color schemes with no accent colors",
+      "Non-working demos or placeholder text like 'Lorem ipsum'",
+      "External component libraries (stick to vanilla CSS+JS+Google Fonts)"
+    ]
+  }
+}
